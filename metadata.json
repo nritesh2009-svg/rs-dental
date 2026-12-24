@@ -1,0 +1,6 @@
+{
+  "name": "R.S. Multispeciality Dental Clinic",
+  "description": "Dental clinic in Daudpur, Gorakhpur led by Dr. Priyanka Jaiswal (B.D.S., KDCRC, MIDA), certified in Endodontics and Microscopic Endodontics. Happy smile for a joyful life.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

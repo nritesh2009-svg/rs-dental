@@ -1,0 +1,383 @@
+@import "tailwindcss";
+
+:root {
+  --surface-canvas: #faf8f5;
+  --surface-warm: #f2ede5;
+  --surface-card: #ffffff;
+  --ink-primary: #141212;
+  --ink-secondary: #4e4742;
+  --ink-muted: #6c635c;
+  --border-hairline: rgba(29, 26, 24, 0.11);
+  --border-strong: rgba(29, 26, 24, 0.22);
+  --accent-crimson: #b91c22;
+  --accent-crimson-bright: #dc2626;
+  --accent-blue: #1e3a8a;
+  --accent-blue-mid: #1d4ed8;
+  --hero-grad-a: #121011;
+  --hero-grad-b: #241317;
+  --hero-grad-c: #121a2d;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--surface-canvas);
+    color: var(--ink-primary);
+    font-family: 'Plus Jakarta Sans', 'Noto Sans Devanagari', system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: clip;
+  }
+
+  body {
+    background-color: var(--surface-canvas);
+    color: var(--ink-primary);
+    overflow-x: clip;
+    min-height: 100vh;
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-display {
+    font-family: 'Cormorant Garamond', 'Noto Sans Devanagari', Georgia, serif;
+    text-wrap: balance;
+  }
+
+  .font-devanagari {
+    font-family: 'Noto Sans Devanagari', 'Plus Jakarta Sans', sans-serif;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Deep horizontal charcoal-crimson-navy hero backdrop inspired by the clinic signboard */
+.hero-surface {
+  background:
+    radial-gradient(64% 72% at 14% 18%, rgba(220, 38, 38, 0.24) 0%, rgba(220, 38, 38, 0) 68%),
+    radial-gradient(50% 60% at 88% 76%, rgba(29, 78, 216, 0.24) 0%, rgba(29, 78, 216, 0) 66%),
+    linear-gradient(122deg, var(--hero-grad-a) 0%, var(--hero-grad-b) 48%, var(--hero-grad-c) 100%);
+}
+
+/* Subtle architectural grid hairline overlay on dark sections */
+.hero-grain {
+  background-image: linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  background-size: 72px 72px;
+}
+
+/* Masked headline reveal using compositor-only clip-path and transform */
+@keyframes mask-reveal-up {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 26px, 0);
+    clip-path: inset(0 0 100% 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+    clip-path: inset(0 0 0% 0);
+  }
+}
+
+.reveal-headline {
+  animation: mask-reveal-up 0.78s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.reveal-headline-delay-1 {
+  animation: mask-reveal-up 0.78s cubic-bezier(0.22, 1, 0.36, 1) 0.1s both;
+}
+
+.reveal-headline-delay-2 {
+  animation: mask-reveal-up 0.78s cubic-bezier(0.22, 1, 0.36, 1) 0.2s both;
+}
+
+/* Subtle bottom-up hover settle motion for text headings and paragraphs across the site */
+@keyframes text-glide-settle {
+  0% {
+    transform: translate3d(0, 7px, 0);
+    opacity: 0.72;
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+    opacity: 1;
+  }
+}
+
+main p:hover,
+main h1:hover,
+main h2:hover,
+main h3:hover,
+footer p:hover {
+  animation: text-glide-settle 0.38s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Page route smooth fade + slide */
+@keyframes page-enter {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.page-transition {
+  animation: page-enter 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Staggered scroll-reveal glide */
+.scroll-reveal {
+  opacity: 0;
+  transform: translate3d(0, 22px, 0);
+  transition: opacity 0.62s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.62s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform, opacity;
+}
+
+.scroll-reveal.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+/* Continuous left-to-right review marquee (scrolls rightward) */
+@keyframes marquee-ltr {
+  0% {
+    transform: translate3d(-50%, 0, 0);
+  }
+  100% {
+    transform: translate3d(0%, 0, 0);
+  }
+}
+
+.review-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee-ltr 58s linear infinite;
+  will-change: transform;
+}
+
+.review-marquee-viewport:hover .review-marquee-track,
+.review-marquee-viewport:focus-within .review-marquee-track {
+  animation-play-state: paused;
+}
+
+/* Marquee card hover lift + zoom */
+.review-marquee-card {
+  transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.28s ease;
+}
+
+.review-marquee-card:hover {
+  transform: scale(1.045) translate3d(0, -6px, 0);
+  z-index: 20;
+}
+
+/* Subtle stroke-draw animation for trust indicator icons */
+@keyframes trust-draw {
+  from {
+    stroke-dashoffset: 48;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.trust-icon path,
+.trust-icon circle,
+.trust-icon polyline,
+.trust-icon line {
+  stroke-dasharray: 48;
+  stroke-dashoffset: 0;
+}
+
+.scroll-reveal.is-visible .trust-icon path,
+.scroll-reveal.is-visible .trust-icon circle,
+.scroll-reveal.is-visible .trust-icon polyline,
+.scroll-reveal.is-visible .trust-icon line {
+  animation: trust-draw 0.85s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Uniform LIGHT-BLUE bottom-fill gradient for ALL service cards & filter tabs (black text stays crisp) */
+.blue-fill-card,
+.blue-fill-tab {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  background-color: var(--surface-card);
+  transition: color 0.3s ease, border-color 0.3s ease,
+    transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.blue-fill-card::before,
+.blue-fill-tab::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(158deg, #dbeafe 0%, #bfdbfe 56%, #cfe8ff 100%);
+  transform: translate3d(0, 102%, 0);
+  transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+.blue-fill-card:hover::before,
+.blue-fill-card:focus-within::before,
+.blue-fill-tab:hover::before,
+.blue-fill-tab:focus-visible::before,
+.blue-fill-tab[aria-pressed='true']::before {
+  transform: translate3d(0, 0%, 0);
+}
+
+.blue-fill-card:hover,
+.blue-fill-card:focus-within {
+  border-color: #60a5fa;
+  color: #09090b;
+  transform: translate3d(0, -4px, 0);
+}
+
+.blue-fill-card:hover .blue-card-text,
+.blue-fill-card:focus-within .blue-card-text {
+  color: #0f172a;
+}
+
+.blue-fill-card:hover .blue-card-muted,
+.blue-fill-card:focus-within .blue-card-muted {
+  color: #1e293b;
+}
+
+.blue-fill-card:hover .blue-card-divider,
+.blue-fill-card:focus-within .blue-card-divider {
+  border-color: rgba(15, 23, 42, 0.18);
+}
+
+.blue-fill-tab:hover,
+.blue-fill-tab:focus-visible,
+.blue-fill-tab[aria-pressed='true'] {
+  border-color: #3b82f6;
+  color: #09090b;
+}
+
+/* FAQ 4x2 card bottom-fill gradient on hover/tap (compositor transform on ::before) */
+.faq-fill-card {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  background-color: var(--surface-card);
+  transition: color 0.36s ease, border-color 0.36s ease,
+    transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.faq-fill-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(155deg, #1e3a8a 0%, #5b2142 52%, #9f1b20 100%);
+  transform: translate3d(0, 102%, 0);
+  transition: transform 0.44s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+.faq-fill-card:hover::before,
+.faq-fill-card:focus-visible::before,
+.faq-fill-card[data-active='true']::before {
+  transform: translate3d(0, 0%, 0);
+}
+
+.faq-fill-card:hover,
+.faq-fill-card:focus-visible,
+.faq-fill-card[data-active='true'] {
+  color: #ffffff;
+  border-color: transparent;
+  transform: translate3d(0, -3px, 0);
+}
+
+.faq-fill-card:hover .faq-muted,
+.faq-fill-card:focus-visible .faq-muted,
+.faq-fill-card[data-active='true'] .faq-muted {
+  color: rgba(255, 255, 255, 0.88);
+}
+
+.faq-fill-card:hover .faq-number,
+.faq-fill-card:focus-visible .faq-number,
+.faq-fill-card[data-active='true'] .faq-number {
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.faq-fill-card:hover .faq-icon-wrap,
+.faq-fill-card:focus-visible .faq-icon-wrap,
+.faq-fill-card[data-active='true'] .faq-icon-wrap {
+  border-color: rgba(255, 255, 255, 0.35);
+  color: #ffffff;
+}
+
+/* Modal entrance */
+@keyframes modal-pop {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.modal-animate {
+  animation: modal-pop 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Respect reduced motion preferences completely */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .reveal-headline,
+  .reveal-headline-delay-1,
+  .reveal-headline-delay-2,
+  .page-transition,
+  .modal-animate,
+  .trust-icon path,
+  .trust-icon circle,
+  .trust-icon polyline,
+  .trust-icon line,
+  main p:hover,
+  main h1:hover,
+  main h2:hover,
+  main h3:hover,
+  footer p:hover {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+    clip-path: none !important;
+  }
+
+  .scroll-reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
+  .review-marquee-track {
+    animation: none !important;
+    transform: none !important;
+    flex-wrap: wrap;
+    width: 100%;
+    justify-content: center;
+  }
+
+  .faq-fill-card::before,
+  .faq-fill-card,
+  .blue-fill-card::before,
+  .blue-fill-card,
+  .blue-fill-tab::before,
+  .blue-fill-tab,
+  .review-marquee-card {
+    transition: none !important;
+  }
+}
