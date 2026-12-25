@@ -23,7 +23,7 @@ export function Header({currentRoute, onNavigate, onOpenBooking}: HeaderProps) {
   };
 
   return (
-    <header className="sticky top-0 z-40 w-full border-b border-white/12 bg-[#0b0a0b]/96 text-white backdrop-blur-md">
+    <header className="sticky top-0 z-40 w-full border-b border-white/12 bg-[#070f11]/96 text-white backdrop-blur-md">
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-3 px-4 sm:px-6 lg:px-8">
         <a
           href={buildHash('home')}
@@ -61,7 +61,7 @@ export function Header({currentRoute, onNavigate, onOpenBooking}: HeaderProps) {
               >
                 {item.label}
                 <span
-                  className={`absolute inset-x-0 -bottom-0.5 h-[2px] bg-[#ef2329] transition-transform duration-300 origin-left ${
+                  className={`absolute inset-x-0 -bottom-0.5 h-[2px] bg-[var(--accent-nav-active)] transition-transform duration-300 origin-left ${
                     active ? 'scale-x-100' : 'scale-x-0'
                   }`}
                 />
@@ -73,7 +73,7 @@ export function Header({currentRoute, onNavigate, onOpenBooking}: HeaderProps) {
         <div className="flex shrink-0 items-center gap-2">
           <a
             href={`tel:${CLINIC.phoneE164}`}
-            className="inline-flex h-9 items-center gap-1.5 whitespace-nowrap rounded-full border border-white/30 bg-white/5 px-3 text-xs font-medium text-white transition-all duration-200 hover:border-[#60a5fa] hover:bg-[#1d4ed8] hover:text-white sm:px-3.5 sm:text-sm"
+            className="inline-flex h-9 items-center gap-1.5 whitespace-nowrap rounded-full border border-white/30 bg-white/5 px-3 text-xs font-medium text-white transition-all duration-200 hover:border-[#38bdf8] hover:bg-[var(--accent-blue-mid)] hover:text-white sm:px-3.5 sm:text-sm"
             aria-label={`Call ${CLINIC.phoneDisplay}`}
           >
             <Phone className="h-3.5 w-3.5" aria-hidden="true" />
@@ -83,7 +83,7 @@ export function Header({currentRoute, onNavigate, onOpenBooking}: HeaderProps) {
           <button
             type="button"
             onClick={onOpenBooking}
-            className="inline-flex h-9 cursor-pointer items-center whitespace-nowrap rounded-full bg-[#b91c22] px-3.5 text-xs font-semibold text-white transition-all duration-200 hover:bg-[#dc2626] hover:shadow-md hover:shadow-[#dc2626]/30 sm:px-4 sm:text-sm"
+            className="inline-flex h-9 cursor-pointer items-center whitespace-nowrap rounded-full bg-[var(--accent-crimson)] px-3.5 text-xs font-semibold text-white transition-all duration-200 hover:bg-[var(--accent-crimson-bright)] hover:shadow-md hover:shadow-[#0d9488]/30 sm:px-4 sm:text-sm"
           >
             Book
           </button>
@@ -101,7 +101,7 @@ export function Header({currentRoute, onNavigate, onOpenBooking}: HeaderProps) {
 
       {menuOpen && (
         <nav
-          className="border-t border-white/12 bg-[#121011] px-4 py-3 lg:hidden"
+          className="border-t border-white/12 bg-[#0b1518] px-4 py-3 lg:hidden"
           aria-label="Mobile navigation"
         >
           <div className="mx-auto flex max-w-7xl flex-col gap-1">
@@ -118,7 +118,7 @@ export function Header({currentRoute, onNavigate, onOpenBooking}: HeaderProps) {
                   aria-current={active ? 'page' : undefined}
                   className={`flex items-center justify-between rounded-lg px-3 py-2.5 text-sm font-medium transition-colors ${
                     active
-                      ? 'bg-white/12 text-[#ff5a5f]'
+                      ? 'bg-white/12 text-[#5eead4]'
                       : 'text-white/90 hover:bg-white/10 hover:text-white'
                   }`}
                 >
@@ -129,9 +129,9 @@ export function Header({currentRoute, onNavigate, onOpenBooking}: HeaderProps) {
             })}
             <a
               href={`tel:${CLINIC.phoneE164}`}
-              className="mt-2 flex items-center gap-2 rounded-lg border-t border-white/12 px-3 pt-3 pb-2 text-sm font-medium text-white transition-colors hover:bg-[#1d4ed8]/30"
+              className="mt-2 flex items-center gap-2 rounded-lg border-t border-white/12 px-3 pt-3 pb-2 text-sm font-medium text-white transition-colors hover:bg-[#0284c7]/30"
             >
-              <Phone className="h-4 w-4 text-[#ef2329]" />
+              <Phone className="h-4 w-4 text-[var(--accent-nav-active)]" />
               <span>Call {CLINIC.phoneDisplay}</span>
             </a>
           </div>

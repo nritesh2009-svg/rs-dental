@@ -52,13 +52,13 @@ export function AboutPage({onOpenBooking}: AboutPageProps) {
                 <button
                   type="button"
                   onClick={() => onOpenBooking()}
-                  className="inline-flex cursor-pointer items-center rounded-full bg-[#b91c22] px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#dc2626]"
+                  className="inline-flex cursor-pointer items-center rounded-full bg-[var(--accent-crimson)] px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-[var(--accent-crimson-bright)]"
                 >
                   Book Appointment
                 </button>
                 <a
                   href={`tel:${CLINIC.phoneE164}`}
-                  className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-strong)] px-4 py-2 text-xs font-medium text-[var(--ink-primary)] transition-colors hover:border-[#3b82f6] hover:bg-[#dbeafe] hover:text-[#0f172a]"
+                  className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-strong)] px-4 py-2 text-xs font-medium text-[var(--ink-primary)] transition-colors hover:border-[var(--hover-fill-border)] hover:bg-[var(--hover-fill-bg)] hover:text-[var(--ink-primary)]"
                 >
                   <Phone className="h-3.5 w-3.5" aria-hidden="true" />
                   {CLINIC.phoneDisplay}
@@ -100,7 +100,7 @@ export function AboutPage({onOpenBooking}: AboutPageProps) {
               <button
                 type="button"
                 onClick={() => onOpenBooking()}
-                className="cursor-pointer rounded-full bg-[#b91c22] px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#dc2626]"
+                className="cursor-pointer rounded-full bg-[var(--accent-crimson)] px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-[var(--accent-crimson-bright)]"
               >
                 Request an Appointment
               </button>

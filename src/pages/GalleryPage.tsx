@@ -68,7 +68,7 @@ export function GalleryPage() {
             <button
               type="button"
               onClick={() => setLightboxItem(item)}
-              className="relative block aspect-[16/10] w-full cursor-pointer overflow-hidden bg-[#1b1615] text-left"
+              className="relative block aspect-[16/10] w-full cursor-pointer overflow-hidden bg-[var(--surface-dark)] text-left"
               aria-label={`Zoom image: ${item.title}`}
             >
               <img
@@ -78,7 +78,7 @@ export function GalleryPage() {
                   item.id === 'g4'
                     ? 'object-contain p-4'
                     : item.id === 'g1'
-                    ? 'object-contain bg-[#1b1615]'
+                    ? 'object-contain bg-[var(--surface-dark)]'
                     : 'object-cover'
                 }`}
               />
@@ -114,7 +114,7 @@ export function GalleryPage() {
             }
           }}
         >
-          <div className="modal-animate relative w-full max-w-4xl overflow-hidden rounded-2xl bg-[#181414]">
+          <div className="modal-animate relative w-full max-w-4xl overflow-hidden rounded-2xl bg-[var(--surface-dark)]">
             <button
               type="button"
               onClick={() => setLightboxItem(null)}

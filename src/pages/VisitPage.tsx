@@ -101,7 +101,7 @@ export function VisitPage({onOpenBooking}: VisitPageProps) {
               <button
                 type="button"
                 onClick={() => onOpenBooking()}
-                className="cursor-pointer rounded-full bg-[#b91c22] px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#dc2626]"
+                className="cursor-pointer rounded-full bg-[var(--accent-crimson)] px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[var(--accent-crimson-bright)]"
               >
                 Book on WhatsApp
               </button>
@@ -109,7 +109,7 @@ export function VisitPage({onOpenBooking}: VisitPageProps) {
                 href={CLINIC.directionsUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-strong)] px-4 py-2.5 text-sm font-medium text-[var(--ink-primary)] transition-colors hover:border-[#3b82f6] hover:bg-[#dbeafe] hover:text-[#0f172a]"
+                className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-strong)] px-4 py-2.5 text-sm font-medium text-[var(--ink-primary)] transition-colors hover:border-[var(--hover-fill-border)] hover:bg-[var(--hover-fill-bg)] hover:text-[var(--ink-primary)]"
               >
                 Directions
                 <ArrowUpRight className="h-4 w-4" aria-hidden="true" />

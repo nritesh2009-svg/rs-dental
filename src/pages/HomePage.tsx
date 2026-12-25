@@ -82,14 +82,14 @@ export function HomePage({onNavigate, onOpenBooking}: HomePageProps) {
               <button
                 type="button"
                 onClick={() => onOpenBooking()}
-                className="inline-flex cursor-pointer items-center gap-2 rounded-full bg-[#b91c22] px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-[#b91c22]/30 transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#dc2626]"
+                className="inline-flex cursor-pointer items-center gap-2 rounded-full bg-[var(--accent-crimson)] px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-[#0f766e]/30 transition-all duration-200 hover:-translate-y-0.5 hover:bg-[var(--accent-crimson-bright)]"
               >
                 Book Appointment
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </button>
               <a
                 href={`tel:${CLINIC.phoneE164}`}
-                className="inline-flex items-center gap-2 rounded-full border border-white/40 bg-white/8 px-5 py-3 text-sm font-medium text-white backdrop-blur-xs transition-all duration-200 hover:-translate-y-0.5 hover:border-[#60a5fa] hover:bg-[#1d4ed8] hover:text-white"
+                className="inline-flex items-center gap-2 rounded-full border border-white/40 bg-white/8 px-5 py-3 text-sm font-medium text-white backdrop-blur-xs transition-all duration-200 hover:-translate-y-0.5 hover:border-[#38bdf8] hover:bg-[var(--accent-blue-mid)] hover:text-white"
               >
                 <Phone className="h-4 w-4" aria-hidden="true" />
                 {CLINIC.phoneDisplay}
@@ -141,7 +141,7 @@ export function HomePage({onNavigate, onOpenBooking}: HomePageProps) {
                     e.preventDefault();
                     onNavigate('about');
                   }}
-                  className="inline-flex w-fit shrink-0 items-center gap-1.5 rounded-full border border-white/30 px-3.5 py-2 text-xs font-medium text-white transition-colors hover:border-[#60a5fa] hover:bg-[#1d4ed8]"
+                  className="inline-flex w-fit shrink-0 items-center gap-1.5 rounded-full border border-white/30 px-3.5 py-2 text-xs font-medium text-white transition-colors hover:border-[#38bdf8] hover:bg-[var(--accent-blue-mid)]"
                 >
                   Doctor Profile
                   <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -297,7 +297,7 @@ export function HomePage({onNavigate, onOpenBooking}: HomePageProps) {
       <section className="border-y border-[var(--border-hairline)] bg-[var(--surface-warm)]">
         <div className="mx-auto grid max-w-7xl items-center gap-10 px-4 py-16 sm:px-6 lg:grid-cols-12 lg:px-8">
           <ScrollReveal className="lg:col-span-6">
-            <div className="group overflow-hidden rounded-2xl border border-[var(--border-hairline)] bg-[#1f1816] shadow-md">
+            <div className="group overflow-hidden rounded-2xl border border-[var(--border-hairline)] bg-[var(--surface-dark)] shadow-md">
               <img
                 src={EMBEDDED_ASSETS.clinicSignboard}
                 alt="Signboard reading R.S. Multi Speciality Dental Clinic, Happy Smile for a Joyful Life, Dr. Priyanka Jaiswal B.D.S. (KDCRC), MIDA, Certified in Endodontics & Microscopic Endodontics"
@@ -331,7 +331,7 @@ export function HomePage({onNavigate, onOpenBooking}: HomePageProps) {
                   e.preventDefault();
                   onNavigate('about');
                 }}
-                className="inline-flex items-center gap-2 rounded-full bg-[#b91c22] px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#dc2626]"
+                className="inline-flex items-center gap-2 rounded-full bg-[var(--accent-crimson)] px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[var(--accent-crimson-bright)]"
               >
                 About Dr. Priyanka
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -342,7 +342,7 @@ export function HomePage({onNavigate, onOpenBooking}: HomePageProps) {
                   e.preventDefault();
                   onNavigate('gallery');
                 }}
-                className="inline-flex items-center rounded-full border border-[var(--border-strong)] bg-white px-5 py-2.5 text-sm font-medium text-[var(--ink-primary)] transition-colors hover:border-[#3b82f6] hover:bg-[#dbeafe] hover:text-[#0f172a]"
+                className="inline-flex items-center rounded-full border border-[var(--border-strong)] bg-white px-5 py-2.5 text-sm font-medium text-[var(--ink-primary)] transition-colors hover:border-[var(--hover-fill-border)] hover:bg-[var(--hover-fill-bg)] hover:text-[var(--ink-primary)]"
               >
                 Open Full Gallery
               </a>
@@ -374,7 +374,7 @@ export function HomePage({onNavigate, onOpenBooking}: HomePageProps) {
               <button
                 type="button"
                 onClick={() => onOpenBooking()}
-                className="inline-flex cursor-pointer items-center justify-center rounded-full bg-[#b91c22] px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-[#b91c22]/30 transition-colors hover:bg-[#dc2626]"
+                className="inline-flex cursor-pointer items-center justify-center rounded-full bg-[var(--accent-crimson)] px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-[#0f766e]/30 transition-colors hover:bg-[var(--accent-crimson-bright)]"
               >
                 Book on WhatsApp
               </button>
@@ -384,7 +384,7 @@ export function HomePage({onNavigate, onOpenBooking}: HomePageProps) {
                   e.preventDefault();
                   onNavigate('visit');
                 }}
-                className="inline-flex items-center justify-center gap-1.5 rounded-full border border-white/40 px-5 py-3 text-sm font-medium text-white transition-colors hover:border-[#60a5fa] hover:bg-[#1d4ed8]"
+                className="inline-flex items-center justify-center gap-1.5 rounded-full border border-white/40 px-5 py-3 text-sm font-medium text-white transition-colors hover:border-[#38bdf8] hover:bg-[var(--accent-blue-mid)]"
               >
                 Directions & Map
                 <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
